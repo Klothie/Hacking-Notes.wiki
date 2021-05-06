@@ -1,0 +1,107 @@
+Linux Administration 
+_________________________
+Linux Basics commands/Information
+-----------------
+Why did Linux become popular?
+-----------------
+TIMELINE
+1969 - Birth of 'c' and Unix OS
+1970 - Growth of Unix because of open-source
+1970 - Commercial sale of Unix
+1980 - Companies developing their own Unix
+- Solaris(Sun OS), HP(HP-UX)
+The late 1980s - Birth of a free software movement -> GNU Project
+- GNU Project is a project for people to use for free
+1990 - Linus Tprvads put the Linux kernel source code
+ online
+1990 - Result is the usage on Linux
+END-TIMELINE
+Commands-BASIC
+pwn - Displays current directory
+echo - command that output and argument
+su - switch user without having to relog in
+sudo - executes a command as superuser
+BINARY-CMDS
+.. - return to the last directory
+.  - returns to the current directory
+~  - returns to the home directory
+COMMAND-((ls))
+ls (path) - shows content in a directory
+ex: ls /usr/share/
+ls -a - list all the content in a directory
+ls --author - shows content and owner of a directory
+ls -S - shows content in a directory going by the size
+ls -IS > (file) 
+Using > copies the results from the command into the text file provided
+ex: ls -IS > file.txt
+COMMAND-((cd))
+cd ~ - changs the directory to the home directory
+cd / - changes the directory to root directory
+cd .. - changes the directory to its parent directory
+cd (directory/directory) - changes the directory to the (directory/directory)
+ex: cd usr/share
+COMMAND-((cat))
+cat - shows the content in a file
+cat -s - squeezes the blank lines into one line
+cat > can be used to create a new file and enter text contents from the terminal
+cat >> can be used to append text contents to an existing file from the terminal
+COMMAND-((grep))
+grep - command to search for a particular string/ word in a text file
+grep (text/string) (file.txt) - returns results for matching (strings/word)
+grep -i options file.txt - returns results for case insensitive strings
+grep -n options file.txt - returns results stings along with line number
+grep -v options file.txt - returns results of lines not matching the search string
+grep -c options file.txt - returns the number of lines in which the results match
+COMMAND-((sort))
+sort- command to sort the results of a search either ABC-123
+sort (file.txt) - sorts the contents of (file.txt) in ABC order
+sort (file1.txt) (file2.txt) - sorts the contents in both (files)
+sort -r (file.txt) - sorts content in a file in reverse order
+sort -f (file.txt) - sorts content in a file insensitive 
+sort -n (file.txt) - sorts contents in a file as per 123 order
+COMMAND-(( | ))
+command (|) lets you perform 2 commands in a line
+ex:
+grep dh File1.txt File2.txt | sort 
+COMMAND-((cp))
+cd- copy files or directories
+cmd | cp (flag) source destination
+ex:
+cp file.txt /home/klothie/Desktop
+--
+cp -i - ask before overwriting files
+cd -n - does not overwrite the file
+cd -R - copies even the hidden files
+cd -v - prints informative messages
+COMMAND-((mv))
+cmd|mv - move files and directories
+cmd: mv [flag] source destination
+mv -i - ask before overwriting files
+mv -u - Updates the file only when the source file is different from the destination file
+mv -v - prints source and destination files
+COMMAND-((mkdir))
+cmd | mkdir - used to create directories
+cmd: mkdir directory-path
+mkdir -p - create both a new parent directory and a sub-directory
+mkdir -p file1/{f2, f3, f4} - creates multiple sub directors
+COMMAND-((rmdir))
+cmd | rmdir - used to remove directory
+rmdir -p - removes both the parent and child directory
+rmdir -r - removes even non empty directories
+WORKING WITH USER PERMISSIONS
+chmod - changes the access permissions of the file and directories
+chown - changes the owner of files and directories
+chgrp - changes the group ownership of file and directories
+((CHMOD))
+chmod g+wx (filename) - gives the write and execute permission to group members
+-
+chmod u=rwx, o-wx (filename) - gives the read, write and execute permissions to owners, and removes the write and execute ownership from other members
+-
+((CHOWN))
+chown username file - changes the owner of the chosen file
+chown username:groupname filename - changes both the owner and group ownership on a chosen file
+((CHGRP)) 
+chgrp groupname filename - changes the group ownership of the chosen file
+
+
++NOTE: wget "url/file"
